@@ -1,0 +1,21 @@
+@tailwind base; /* style dasar Tailwind */
+@tailwind components; /* style komponen */
+@tailwind utilities; /* class bantu Tailwind */
+
+@layer components { /* class buatan sendiri supaya tidak menulis class panjang berulang */
+    .halaman { @apply max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 space-y-4; } /* wadah isi halaman */
+    .judul { @apply font-semibold text-xl text-gray-800; } /* judul halaman */
+    .kartu { @apply bg-white shadow-sm rounded-lg p-5; } /* kotak putih */
+    .tombol { @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-semibold; } /* bentuk dasar tombol */
+    .tombol-biru { @apply tombol bg-indigo-600 text-white hover:bg-indigo-700; } /* tombol utama */
+    .tombol-abu { @apply tombol bg-gray-200 text-gray-800 hover:bg-gray-300; } /* tombol batal atau reset */
+    .tombol-merah { @apply tombol bg-red-600 text-white hover:bg-red-700; } /* tombol PDF */
+    .tombol-hijau { @apply tombol bg-green-600 text-white hover:bg-green-700; } /* tombol Excel */
+    .label { @apply block text-sm font-medium text-gray-700 mb-1; } /* tulisan di atas input */
+    .input { @apply block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500; } /* kotak isian */
+    .tabel { @apply min-w-full text-sm; } /* tabel */
+    .tabel th { @apply bg-gray-50 px-3 py-2 text-left font-semibold text-gray-600; } /* kepala tabel */
+    .tabel td { @apply border-t px-3 py-2 align-middle; } /* isi tabel */
+    .aksi-biru { @apply rounded bg-indigo-50 px-3 py-1 font-medium text-indigo-700 hover:bg-indigo-100; } /* tombol kecil ubah atau detail */
+    .aksi-merah { @apply rounded bg-red-50 px-3 py-1 font-medium text-red-700 hover:bg-red-100; } /* tombol kecil hapus */
+} /* akhir class buatan sendiri */

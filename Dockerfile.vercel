@@ -1,0 +1,44 @@
+# Dasar: PHP 8.3 sekaligus web server (FrankenPHP)
+FROM dunglas/frankenphp:1-php8.3-bookworm AS app
+# Extension PHP: MySQL, gambar (PDF), zip (Excel)
+RUN install-php-extensions pdo_mysql gd zip intl opcache
+# Ambil program Composer
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+# Folder kerja di dalam container
+WORKDIR /app
+# Salin seluruh project
+COPY . .
+# Pastikan folder yang ditulis Laravel tersedia
+RUN mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/fonts storage/logs bootstrap/cache
+# Install library PHP tanpa paket khusus development
+RUN composer install --no-dev --optimize-autoloader --no-interaction
+# Link supaya foto upload bisa diakses
+RUN php artisan storage:link
+
+# Tahap terpisah untuk build CSS dan JavaScript
+FROM node:22-bookworm-slim AS assets
+# Folder kerja
+WORKDIR /app
+# Salin daftar paket JavaScript
+COPY package.json package-lock.json ./
+# Install paket JavaScript
+RUN npm ci
+# Salin project
+COPY . .
+# Tailwind butuh view bawaan Laravel di vendor (untuk tombol halaman)
+COPY --from=app /app/vendor ./vendor
+# Build ke public/build
+RUN npm run build
+
+# Hasil akhir: aplikasi PHP ditambah hasil build
+FROM app
+# Salin CSS dan JavaScript yang sudah jadi
+COPY --from=assets /app/public/build ./public/build
+# Layani HTTP di port 80 (HTTPS diurus Vercel)
+ENV SERVER_NAME=:80
+# Mode online: pesan error detail disembunyikan
+ENV APP_ENV=production APP_DEBUG=false APP_LOCALE=id
+# Log dikirim ke Vercel, sesi dan cache disimpan di database
+ENV LOG_CHANNEL=stderr SESSION_DRIVER=database CACHE_STORE=database QUEUE_CONNECTION=sync
+# Koneksi database wajib terenkripsi (SSL)
+ENV DB_CONNECTION=mysql MYSQL_ATTR_SSL_CA=/etc/ssl/certs/ca-certificates.crt

@@ -108,7 +108,18 @@ resources/views             Tampilan Blade
 routes/web.php              Daftar alamat URL
 ```
 
-## Panduan Deploy Online
+## Deploy ke Vercel
+
+Vercel menjalankan aplikasi ini sebagai container dari file `Dockerfile.vercel`. Database memakai layanan MySQL-compatible terpisah (contoh: TiDB Cloud Starter).
+
+1. Buat database `uks_pplg` di layanan database.
+2. Jalankan `php artisan migrate --seed --force` dari komputer lokal dengan variabel `DB_*` dan `MYSQL_ATTR_SSL_CA` mengarah ke database online (password jangan di-commit).
+3. Import repository ini di Vercel, lalu isi Environment Variables: `APP_KEY`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`.
+4. Klik Deploy, login, lalu ganti password akun contoh.
+
+Catatan: penyimpanan container tidak permanen, jadi foto obat yang diupload di versi online bisa hilang setelah server tidur atau deploy ulang.
+
+## Panduan Deploy Hosting Biasa
 
 Contoh untuk hosting yang mendukung PHP 8.2+ dan MySQL.
 

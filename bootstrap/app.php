@@ -11,6 +11,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustProxies(at: '*'); // percaya proxy hosting supaya link dan form tetap https
         $middleware->alias([ // beri nama pendek untuk middleware
             'admin' => \App\Http\Middleware\AdminMiddleware::class, // dipakai di route khusus admin
         ]); // akhir alias
